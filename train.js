@@ -1,6 +1,29 @@
 console.log("TRAIN AREA!\n\n\n");
 
 /*
+TASK B: 
+
+Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
+MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
+*/
+
+const validator = require("validator");
+
+function countDigits(stringValue) {
+    let count = 0;
+    for (let i = 0; i < stringValue.length; i++) {
+        if (validator.isInt(stringValue[i])) {
+            count++;
+        }
+    }
+    console.log("Result:", count);
+}
+
+countDigits("adhiur32424huuifah");
+
+
+
+/*
     A-TASK: 
 
 Shunday 2 parametrli function tuzing, hamda birinchi parametrdagi letterni ikkinchi parametrdagi sozdan qatnashga sonini return qilishi kerak boladi.
@@ -9,19 +32,19 @@ MASALAN countLetter("e", "engineer") 3ni return qiladi.
 masalani yechimi:
 */
 
-function countLetter(letter, stringValue) {
-  let count = 0;
-  const stringLower = stringValue.toLowerCase();
-  for (let i = 0; i < stringLower.length; i++) {
-    if (stringLower[i] === letter) {
-      count++;
-    }
-  }
+// function countLetter(letter, stringValue) {
+//   let count = 0;
+//   const stringLower = stringValue.toLowerCase();
+//   for (let i = 0; i < stringLower.length; i++) {
+//     if (stringLower[i] === letter) {
+//       count++;
+//     }
+//   }
  
-  console.log("Result:", count);
-};
+//   console.log("Result:", count);
+// };
 
-countLetter('a', 'Alphabet');
+// countLetter('a', 'Alphabet');
 
 
 // console.log("Jack Ma maslahatlari");
