@@ -15,7 +15,7 @@ fs.readFile("database/user.json", "utf8", (err, data) => {
 
 // MongoDB connect
 
-const db = require("./server").db();
+const db = require("./server").db("Reja");
 
 // 1: Entry code
 app.use(express.static("public"));
@@ -32,22 +32,45 @@ app.set("view engine", "ejs");
 
 // 4: Routing code
 app.post("/create-item", (req, res) => {
+    console.log("user entered /create-item");
     console.log(req.body);
     // console.log(req);
-    res.json({ test: "success" });
+    // res.json({ test: "success" });
+    // res.end("Success!");
+    const new_reja = req.body.reja;
+    db.collection("plans").insertOne({reja: new_reja}, (err, data) => {
+        if (err) {
+            console.log(err);
+            res.end("Something went wrong!");
+        } else {
+            res.end("Successfully added!");
+        }
+    });
 });
 
 app.get("/author", (req, res) => {
+    console.log("user entered /author");
     res.render("author", { user: user});
 })
 
 app.get("/", function(req, res) {
-    res.render("reja");
+    console.log("user entered /");
+    db.collection("plans").find().toArray((err, data) => {
+        if (err) {
+            console.log(err);
+            res.end("Something went wrong!");
+        } else {
+            console.log(data);
+            res.render("reja", { items: data });
+        }
+    });
 });
 app.get("/hello", function(req, res) {
+    console.log("user entered /hello");
     res.end(`<h1 style="text-align: center; color: blue;">Hello world!</h1>`);
 });
 app.get("/gift", function(req, res) {
+    console.log("user entered /gift");
     res.end("<h1>Siz sovg'alar bo'limidasiz!</h1>");
 });
 
