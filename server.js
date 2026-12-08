@@ -39,7 +39,7 @@ app.get("/author", (req, res) => {
 })
 
 app.get("/", function(req, res) {
-    res.render("harid");
+    res.render("reja");
 });
 app.get("/hello", function(req, res) {
     res.end(`<h1 style="text-align: center; color: blue;">Hello world!</h1>`);
@@ -51,5 +51,5 @@ app.get("/gift", function(req, res) {
 const server = http.createServer(app);
 const PORT = 3000;
 server.listen(PORT, function() {
-    console.log(`The server is running successfully on port: ${PORT}`);
+    console.log(`The server is running successfully on port: ${PORT}, http://localhost:${PORT}`);
 });
