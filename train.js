@@ -1,25 +1,99 @@
 console.log("TRAIN AREA!\n\n\n");
 
 /*
-TASK B: 
+    MITASK-C 
 
-Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
-MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
+        Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin, 
+        hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul. Har bir method ishga tushgan vaqt ham log qilinsin.
+        MASALAN: const shop = new Shop(4, 5, 2); shop.qoldiq() return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud! 
+        shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq() return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
 */
 
-const validator = require("validator");
+const moment = require("moment");
 
-function countDigits(stringValue) {
-    let count = 0;
-    for (let i = 0; i < stringValue.length; i++) {
-        if (validator.isInt(stringValue[i])) {
-            count++;
-        }
+moment().format();
+
+class Shop {
+    non;
+    lagmon;
+    cola;
+
+    constructor(non, lagmon, cola) {
+        this.non = non;
+        this.lagmon = lagmon;
+        this.cola = cola;
     }
-    console.log("Result:", count);
+
+    qoldiq() {
+        console.log(`Hozir: ${moment().format('HH:mm')}da ${this.non}ta non, ${this.lagmon}ta lagmon, ${this.cola}ta cola mavjud!`);
+    };
+
+    sotish(item, quantity) {
+        if (item === "non") {
+            if (quantity <= this.non) {
+                this.non -= quantity;
+            } else {
+                console.log(`Yetarlicha non yo'q! Bizda ${this.non}ta non bor`);
+            }
+        } else if (item === "lagmon") {
+            if (quantity <= this.lagmon) {
+                this.lagmon -= quantity;
+            } else {
+                console.log(`Yetarlicha lagmon yo'q! Bizda ${this.lagmon}ta lagmon bor`);
+            }
+        } else if (item === "cola") {
+            if (quantity <= this.cola) {
+                this.cola -= quantity;
+            } else {
+                console.log(`Yetarlicha cola yo'q! Bizda ${this.cola}ta cola bor`);
+            }
+        } else {
+            console.log(`Bizda bunaqa(${item}) mahsulot yo'q!`);
+        }
+    };
+
+    qabul(item, quantity) {
+        if (item === "non") {
+            this.non += quantity;
+        } else if (item === "lagmon") {
+            this.lagmon += quantity;
+        } else if (item === "cola") {
+            this.cola += quantity;
+        } else {
+            console.log(`Bizda bunaqa(${item}) mahsulot yo'q!`);
+        }
+    };
 }
 
-countDigits("adhiur32424huuifah");
+const shop = new Shop(4, 5, 2);
+
+shop.qoldiq();
+shop.sotish('non', 3);
+shop.qabul('cola', 4);
+shop.qoldiq();
+
+
+
+/*
+TASK B: 
+
+    Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
+    MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
+*/
+
+// const validator = require("validator");
+
+// function countDigits(stringValue) {
+//     let count = 0;
+//     for (let i = 0; i < stringValue.length; i++) {
+//         if (validator.isInt(stringValue[i])) {
+//             count++;
+//         }
+//     }
+//     console.log("Result:", count);
+// }
+
+// countDigits("adhiur32424huuifah");
 
 
 
