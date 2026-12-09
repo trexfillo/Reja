@@ -16,6 +16,7 @@ fs.readFile("database/user.json", "utf8", (err, data) => {
 // MongoDB connect
 
 const db = require("./server").db("Reja");
+const mongodb = require("mongodb");
 
 // 1: Entry code
 app.use(express.static("public"));
@@ -55,6 +56,16 @@ app.post("/create-item", (req, res) => {
         res.json(data.ops[0]);
     });
 });
+
+app.post("/delete-item", (req, res) => {
+    console.log("user entered delete-item");
+    const id = req.body.id;
+    // console.log(id);
+    // res.end("done");
+    db.collection("plans").deleteOne({ _id: new mongodb.ObjectId(id) }, function(err, data) {
+        res.json({ state: "success" });
+    });
+})
 
 app.get("/author", (req, res) => {
     console.log("user entered /author");
