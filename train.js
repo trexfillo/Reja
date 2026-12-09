@@ -32,18 +32,21 @@ class Shop {
         if (item === "non") {
             if (quantity <= this.non) {
                 this.non -= quantity;
+                console.log(`${quantity}ta non sotildi!`);
             } else {
                 console.log(`Yetarlicha non yo'q! Bizda ${this.non}ta non bor`);
             }
         } else if (item === "lagmon") {
             if (quantity <= this.lagmon) {
                 this.lagmon -= quantity;
+                console.log(`${quantity}ta lagmon sotildi!`);
             } else {
                 console.log(`Yetarlicha lagmon yo'q! Bizda ${this.lagmon}ta lagmon bor`);
             }
         } else if (item === "cola") {
             if (quantity <= this.cola) {
                 this.cola -= quantity;
+                console.log(`${quantity}ta cola sotildi!`);
             } else {
                 console.log(`Yetarlicha cola yo'q! Bizda ${this.cola}ta cola bor`);
             }
@@ -55,10 +58,13 @@ class Shop {
     qabul(item, quantity) {
         if (item === "non") {
             this.non += quantity;
+            console.log(`${quantity}ta non qabul qilindi!`);
         } else if (item === "lagmon") {
             this.lagmon += quantity;
+            console.log(`${quantity}ta lagmon qabul qilindi!`);
         } else if (item === "cola") {
             this.cola += quantity;
+            console.log(`${quantity}ta cola qabul qilindi!`);
         } else {
             console.log(`Bizda bunaqa(${item}) mahsulot yo'q!`);
         }
