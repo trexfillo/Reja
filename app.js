@@ -38,13 +38,21 @@ app.post("/create-item", (req, res) => {
     // res.json({ test: "success" });
     // res.end("Success!");
     const new_reja = req.body.reja;
+    // traditional request
+
+    // db.collection("plans").insertOne({reja: new_reja}, (err, data) => {
+    //     if (err) {
+    //         console.log(err);
+    //         res.end("Something went wrong!");
+    //     } else {
+    //         res.end("Successfully added!");
+    //     }
+    // });
+
+    // modern request(axios)
     db.collection("plans").insertOne({reja: new_reja}, (err, data) => {
-        if (err) {
-            console.log(err);
-            res.end("Something went wrong!");
-        } else {
-            res.end("Successfully added!");
-        }
+        console.log(data.ops);
+        res.json(data.ops[0]);
     });
 });
 
