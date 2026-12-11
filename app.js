@@ -67,6 +67,24 @@ app.post("/delete-item", (req, res) => {
     });
 })
 
+app.post("/edit-item", (req, res) => {
+    console.log("user entered edit-item");
+    const data = req.body;
+    db.collection("plans").findOneAndUpdate({ _id: new mongodb.ObjectId(data.id)}, {$set: {reja: data.new_input}}, function (err, data) {
+        res.json({ state: "success" });
+    });
+    // res.end("done");
+});
+
+app.post("/delete-all", (req, res) => {
+     console.log("user entered delete-all");
+     if (req.body.delete_all) {
+        db.collection("plans").deleteMany(function () {
+            res.json({state: "hamma rejalar o'chirildi"});
+        })
+     };
+});
+
 app.get("/author", (req, res) => {
     console.log("user entered /author");
     res.render("author", { user: user});
