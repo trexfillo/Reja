@@ -1,6 +1,33 @@
 console.log("TRAIN AREA!\n\n\n");
 
 /*
+    TASK F:
+
+        Yagona string argumentga ega findDoublers nomli function tuzing
+        Agar stringda bittadan ortiq bir xil harflar ishtirok etgan bo'lsa
+        true yokida false natija qaytarsin.
+
+        MASALAN: findDoublers("hello"); natija true qaytadi. Sababi ikki marotaba takrorlangan 'll' harfi mavjud!
+*/
+
+function findDoublers(stringValue) {
+    let copystr = stringValue;
+    let count = 0;
+    for (let i = 0; i < stringValue.length; i++) {
+        copystr = copystr.slice(1);
+        for (let m = 0; m < copystr.length; m++) {
+            if (stringValue[i] === copystr[m]) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+
+console.log("Result:", findDoublers("helo"));
+
+/*
     TASK D : 
 
         Shunday function tuzing, u 2ta string parametr ega bolsin, 
@@ -9,32 +36,32 @@ console.log("TRAIN AREA!\n\n\n");
         MASALAN checkContent("mitgroup", "gmtiprou") return qiladi true;
 */
 
-function checkContent(string1, string2) {
-    const arr = [];
-    const letters = string2.split("");
+// function checkContent(string1, string2) {
+//     const arr = [];
+//     const letters = string2.split("");
 
-    if (string1.length == string2.length) {
-        for (let i = 0; i < string1.length; i++) {
-            for (let m = 0; m < letters.length; m++) {
-                if (string1[i] === letters[m]) {
-                    arr.push(string1[i]);
-                    letters.splice(m, 1, 0);
-                    break;
-                }
-            }
-        }
+//     if (string1.length == string2.length) {
+//         for (let i = 0; i < string1.length; i++) {
+//             for (let m = 0; m < letters.length; m++) {
+//                 if (string1[i] === letters[m]) {
+//                     arr.push(string1[i]);
+//                     letters.splice(m, 1, 0);
+//                     break;
+//                 }
+//             }
+//         }
 
-        if (arr.length == string1.length) {
-            return true;
-        } else {
-            return false;
-        }
-    } else {
-        return false;
-    }
-}
+//         if (arr.length == string1.length) {
+//             return true;
+//         } else {
+//             return false;
+//         }
+//     } else {
+//         return false;
+//     }
+// }
 
-console.log("Result:", checkContent("mitgroup", "gmtiprou"));
+// console.log("Result:", checkContent("mitgroup", "gmtiprou"));
 
 
 
