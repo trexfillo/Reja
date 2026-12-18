@@ -1,6 +1,46 @@
 console.log("TRAIN AREA!\n\n\n");
 
 /*
+    TASK K: 
+        Shunday function yozing, u string qabul qilsin va string ichidagi unli harflar sonini qaytarsin.
+        MASALAN: countVowels("string") return 1;
+*/
+
+function countVowels(stringValue) {
+    let count = 0;
+    stringValue = stringValue.toLowerCase();
+
+    for (let i = 0; i < stringValue.length; i++) {
+        switch (stringValue[i]) {
+            case 'a':
+                count++;
+                break;
+            case 'o':
+                count++;
+                break;
+            case 'i':
+                count++;
+                break;
+            case 'u':
+                count++;
+                break;
+            case 'e':
+                count++;
+        }
+    }
+
+    return count;
+}
+
+
+
+
+console.log("Result:", countVowels("string"));
+
+
+
+
+/*
     TASK F:
 
         Yagona string argumentga ega findDoublers nomli function tuzing
@@ -10,22 +50,22 @@ console.log("TRAIN AREA!\n\n\n");
         MASALAN: findDoublers("hello"); natija true qaytadi. Sababi ikki marotaba takrorlangan 'll' harfi mavjud!
 */
 
-function findDoublers(stringValue) {
-    let copystr = stringValue;
-    let count = 0;
-    for (let i = 0; i < stringValue.length; i++) {
-        copystr = copystr.slice(1);
-        for (let m = 0; m < copystr.length; m++) {
-            if (stringValue[i] === copystr[m]) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
+// function findDoublers(stringValue) {
+//     let copystr = stringValue;
+//     let count = 0;
+//     for (let i = 0; i < stringValue.length; i++) {
+//         copystr = copystr.slice(1);
+//         for (let m = 0; m < copystr.length; m++) {
+//             if (stringValue[i] === copystr[m]) {
+//                 return true;
+//             }
+//         }
+//     }
+//     return false;
+// }
 
 
-console.log("Result:", findDoublers("helo"));
+// console.log("Result:", findDoublers("helo"));
 
 /*
     TASK D : 
